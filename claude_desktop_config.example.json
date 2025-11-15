@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "stockfish": {
+      "command": "poetry",
+      "args": ["run", "stockfish-mcp"],
+      "cwd": "/absolute/path/to/stockfish-mcp-server"
+    }
+  }
+}

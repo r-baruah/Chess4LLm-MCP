@@ -1,0 +1,42 @@
+[tool.poetry]
+name = "stockfish-mcp-server"
+version = "0.1.0"
+description = "A Stockfish chess engine MCP server - simple implementation for learning MCP protocol"
+authors = ["Your Name <your.email@example.com>"]
+readme = "README.md"
+packages = [
+    { include = "stockfish_mcp", from = "src" }
+]
+license = "MIT"
+keywords = ["chess", "stockfish", "mcp", "model-context-protocol"]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+mcp = "^1.6"
+python-chess = "^1.999"
+python-dotenv = "^1.2.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+pytest-asyncio = "^0.26.0"
+black = "^24.2.0"
+isort = "^5.13.2"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+stockfish-mcp = "stockfish_mcp.server:main"
+
+[tool.black]
+line-length = 120
+target-version = ['py310']
+
+[tool.isort]
+profile = "black"
+line_length = 120
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
